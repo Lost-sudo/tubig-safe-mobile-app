@@ -5,39 +5,47 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
+const tintColorLight = '#0EA5E9'; // Primary: Sky Blue
 const tintColorDark = '#fff';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
+    text: '#0F172A',
+    textSecondary: '#64748B',
+    background: '#F0F9FF', // Watery light background
+    tint: '#0EA5E9',
     icon: '#687076',
     tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    tabIconSelected: '#0EA5E9',
+    success: '#10B981',
+    warning: '#F59E0B',
+    danger: '#EF4444',
+    secondary: '#06B6D4',
+    waterPrimary: '#0074D9',
+    waterSecondary: '#7FDBFF',
+    glass: 'rgba(255, 255, 255, 0.6)',
+    surface: '#FFFFFF',
   },
   dark: {
     text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
+    textSecondary: '#9BA1A6',
+    background: '#020617', // Deep Navy/Slate 950
+    tint: '#7FDBFF',
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    tabIconSelected: '#7FDBFF',
+    success: '#10B981',
+    warning: '#F59E0B',
+    danger: '#EF4444',
+    secondary: '#06B6D4',
+    waterPrimary: '#0074D9',
+    waterSecondary: '#7FDBFF',
+    glass: 'rgba(255, 255, 255, 0.08)',
+    surface: '#0F172A', // Slate 900
   },
 };
 
 export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
   default: {
     sans: 'normal',
     serif: 'serif',
