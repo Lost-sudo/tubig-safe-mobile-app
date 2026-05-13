@@ -2,18 +2,34 @@ import { ThemedText } from '@/components/themed-text';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import React from 'react';
-import { ScrollView, StyleSheet, View, SafeAreaView } from 'react-native';
+import { ScrollView, StyleSheet, View, RefreshControl } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { WaveBackground } from '@/components/ui/WaveBackground';
 import { Calendar, Filter, Download } from 'lucide-react-native';
+import { useSensorData } from '@/hooks/useSensorData';
 
 export default function HistoryScreen() {
   const colorScheme = useColorScheme() ?? 'light';
+  const { historicalReadings, refreshHistory } = useSensorData();
+  const [refreshing, setRefreshing] = React.useState(false);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await refreshHistory();
+    setRefreshing(false);
+  };
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: Colors[colorScheme].background }]}>
       <WaveBackground />
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ScrollView 
+        contentContainerStyle={styles.scrollContent} 
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
         <View style={styles.header}>
           <ThemedText type="title" style={styles.title}>History</ThemedText>
           <View style={styles.headerActions}>
@@ -31,41 +47,31 @@ export default function HistoryScreen() {
             <ThemedText type="defaultSemiBold">Weekly Overview</ThemedText>
             <View style={styles.dateSelector}>
               <Calendar size={14} color={Colors[colorScheme].textSecondary} />
-              <ThemedText style={styles.dateText}>Oct 18 - Oct 24</ThemedText>
+              <ThemedText style={styles.dateText}>Real-time History</ThemedText>
             </View>
           </View>
           <View style={styles.mockChart}>
-             {/* Chart will go here */}
              <ThemedText style={{ opacity: 0.3 }}>[ Interactive Chart Placeholder ]</ThemedText>
           </View>
         </GlassCard>
 
         <ThemedText type="subtitle" style={styles.sectionTitle}>Recent Logs</ThemedText>
         
-        <HistoryItem 
-          date="Oct 24, 02:30 PM" 
-          status="Safe" 
-          ph="7.1" 
-          temp="24.5°C" 
-        />
-        <HistoryItem 
-          date="Oct 24, 10:15 AM" 
-          status="Warning" 
-          ph="6.2" 
-          temp="25.1°C" 
-        />
-        <HistoryItem 
-          date="Oct 23, 04:45 PM" 
-          status="Safe" 
-          ph="7.3" 
-          temp="23.8°C" 
-        />
-        <HistoryItem 
-          date="Oct 23, 11:00 AM" 
-          status="Safe" 
-          ph="7.2" 
-          temp="24.0°C" 
-        />
+        {historicalReadings.length > 0 ? (
+          historicalReadings.map((item, index) => (
+            <HistoryItem 
+              key={`${item.timestamp}-${index}`}
+              date={new Date(item.timestamp).toLocaleString()} 
+              status={item.status} 
+              ph={item.ph.toFixed(1)} 
+              temp={item.temperature.toFixed(1) + '°C'} 
+            />
+          ))
+        ) : (
+          <GlassCard style={{ padding: 40, alignItems: 'center' }}>
+            <ThemedText style={{ opacity: 0.4 }}>No logs found yet.</ThemedText>
+          </GlassCard>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -73,7 +79,7 @@ export default function HistoryScreen() {
 
 function HistoryItem({ date, status, ph, temp }: { date: string; status: string; ph: string; temp: string }) {
   const colorScheme = useColorScheme() ?? 'light';
-  const isSafe = status === 'Safe';
+  const isSafe = status === 'safe';
 
   return (
     <GlassCard style={styles.historyItem}>
@@ -84,9 +90,9 @@ function HistoryItem({ date, status, ph, temp }: { date: string; status: string;
           <ThemedText style={styles.metric}>Temp: <ThemedText type="defaultSemiBold">{temp}</ThemedText></ThemedText>
         </View>
       </View>
-      <View style={[styles.statusBadge, { backgroundColor: isSafe ? Colors[colorScheme].success + '20' : Colors[colorScheme].warning + '20' }]}>
-        <ThemedText style={[styles.statusText, { color: isSafe ? Colors[colorScheme].success : Colors[colorScheme].warning }]}>
-          {status}
+      <View style={[styles.statusBadge, { backgroundColor: (Colors[colorScheme] as any)[status] + '20' }]}>
+        <ThemedText style={[styles.statusText, { color: (Colors[colorScheme] as any)[status] || Colors[colorScheme].text }]}>
+          {status.toUpperCase()}
         </ThemedText>
       </View>
     </GlassCard>
