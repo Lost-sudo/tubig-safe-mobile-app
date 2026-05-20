@@ -1,50 +1,59 @@
-# Welcome to your Expo app 👋
+# Tubig Safe — Mobile Water Quality Monitor
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Tubig Safe is a React Native (Expo) mobile application that connects to an ESP32-based IoT sensor device over Wi-Fi to monitor water quality in real time. The app polls sensor data (temperature, pH, TDS, turbidity) from the ESP32's HTTP endpoint, classifies water safety status, and provides a modern dashboard for live readings, historical logs, and system configuration.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Real-time monitoring** — Live sensor dashboard with animated water quality orb
+- **Direct IoT communication** — Polls ESP32 over local Wi-Fi AP at `192.168.4.1/data`
+- **Water quality classification** — Threshold-based status (Safe / Warning / Danger)
+- **Historical records** — SQLite-backed log with timeline view and pull-to-refresh
+- **Dark mode** — Automatic theme switching via system preference
+- **Guided sensing flow** — Step-by-step analysis wizard for each parameter
+- **Offline-capable** — Local SQLite persistence for history without internet
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+| Layer | Technology |
+|-------|------------|
+| Framework | React Native 0.81.5 + Expo SDK 54 |
+| Routing | Expo Router (file-based) |
+| State | Zustand v5 |
+| Database | expo-sqlite (SQLite with WAL mode) |
+| Icons | Lucide React Native |
+| Language | TypeScript |
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/              — Screens and navigation (Expo Router)
+components/       — Reusable UI (GlassCard, WaterOrb, WaveBackground)
+hooks/            — useWiFi, useSensorData, useColorScheme
+services/         — databaseService (SQLite CRUD)
+store/            — useSensorStore (Zustand)
+utils/            — dataMapper (JSON parsing + status classification)
+constants/        — theme.ts (color palette, typography)
+docs/             — Project documentation
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+```bash
+npm install
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+For native build instructions (required for BLE), see [Dev Build Guide](docs/DevBuildGuide.md).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Research Documentation
 
-## Join the community
+Docs covering the app architecture and IoT communication protocol are in `docs/research/`:
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Document | Description |
+|----------|-------------|
+| [Abstract](docs/research/Abstract.md) | Research summary |
+| [Introduction](docs/research/Introduction.md) | Problem context and objectives |
+| [MobileAppArchitecture](docs/research/MobileAppArchitecture.md) | App structure, navigation, screens, state management |
+| [IoTCommunicationProtocol](docs/research/IoTCommunicationProtocol.md) | WiFi polling, connection lifecycle, error handling |
+| [DataPipeline](docs/research/DataPipeline.md) | End-to-end fetch → map → store → render flow |
+| [Conclusion](docs/research/Conclusion.md) | Summary, limitations, future work |

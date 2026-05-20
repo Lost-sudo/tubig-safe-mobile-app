@@ -14,41 +14,45 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 const { width } = Dimensions.get('window');
 const ORB_SIZE = width * 0.55;
 
-export function WaterOrb({ level = 0.74, status = 'safe' }: { level?: number; status?: string }) {
+export function WaterOrb({ level, percentage }: { level?: number; percentage?: number }) {
   const colorScheme = useColorScheme() ?? 'light';
   const wave1Anim = useSharedValue(0);
   const wave2Anim = useSharedValue(0);
+
+  const resolvedLevel = level ?? (percentage != null ? 0.1 + (percentage / 100) * 0.85 : 0.1);
 
   useEffect(() => {
     wave1Anim.value = withRepeat(
       withTiming(1, { duration: 3000, easing: Easing.linear }),
       -1,
-      false
+      true
     );
     wave2Anim.value = withRepeat(
       withTiming(1, { duration: 4500, easing: Easing.linear }),
       -1,
-      false
+      true
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const wave1Style = useAnimatedStyle(() => ({
     transform: [
       { translateX: wave1Anim.value * -ORB_SIZE },
-      { translateY: (1 - level) * ORB_SIZE }
+      { translateY: (1 - resolvedLevel) * ORB_SIZE }
     ],
   }));
 
   const wave2Style = useAnimatedStyle(() => ({
     transform: [
       { translateX: wave2Anim.value * -ORB_SIZE },
-      { translateY: (1 - level) * ORB_SIZE }
+      { translateY: (1 - resolvedLevel) * ORB_SIZE }
     ],
   }));
 
   const getStatusColor = () => {
-    if (status === 'safe') return Colors[colorScheme].success;
-    if (status === 'warning') return Colors[colorScheme].warning;
+    if (percentage == null) return Colors[colorScheme].textSecondary;
+    if (percentage >= 80) return Colors[colorScheme].success;
+    if (percentage >= 50) return Colors[colorScheme].warning;
     return Colors[colorScheme].danger;
   };
 

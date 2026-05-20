@@ -31,7 +31,16 @@ export const initDatabase = async (db: SQLite.SQLiteDatabase) => {
       timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
     );
     CREATE INDEX IF NOT EXISTS idx_timestamp ON readings (timestamp);
+    CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
   `);
+
+  const row = await db.getFirstAsync<{ value: string }>(
+    "SELECT value FROM meta WHERE key = 'migration_v1'"
+  );
+  if (!row) {
+    await db.runAsync('DELETE FROM readings');
+    await db.runAsync("INSERT OR REPLACE INTO meta (key, value) VALUES ('migration_v1', 'done')");
+  }
 };
 
 export const saveReading = async (db: SQLite.SQLiteDatabase, data: SensorData) => {
@@ -61,6 +70,10 @@ export const getStatsByDay = async (db: SQLite.SQLiteDatabase) => {
     ORDER BY day DESC 
     LIMIT 7`
   );
+};
+
+export const deleteAllReadings = async (db: SQLite.SQLiteDatabase) => {
+  await db.runAsync('DELETE FROM readings');
 };
 
 export const clearOldReadings = async (db: SQLite.SQLiteDatabase, days = 30) => {

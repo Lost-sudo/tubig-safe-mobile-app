@@ -5,7 +5,7 @@ import { StyleSheet, Platform } from 'react-native';
 import { HapticTab } from '@/components/haptic-tab';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
-import { Home, History, Bell, Settings } from 'lucide-react-native';
+import { Home, History, Settings } from 'lucide-react-native';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme() ?? 'light';
@@ -46,13 +46,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <History size={24} color={color} />,
         }}
       />
-      <Tabs.Screen
-        name="alerts"
-        options={{
-          title: 'Alerts',
-          tabBarIcon: ({ color }) => <Bell size={24} color={color} />,
-        }}
-      />
+
       <Tabs.Screen
         name="settings"
         options={{
