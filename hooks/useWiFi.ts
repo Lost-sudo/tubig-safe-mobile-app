@@ -53,12 +53,16 @@ export const useWiFi = () => {
     const onWifi = await checkNetwork();
     if (!onWifi) return;
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+
     try {
       const response = await fetch(DATA_URL, {
         method: 'GET',
         headers: {
           'Accept': 'application/json',
         },
+        signal: controller.signal,
       });
 
       if (!response.ok) {
@@ -76,7 +80,13 @@ export const useWiFi = () => {
       console.warn('WiFi Fetch Error:', err);
       setConnectionStatus(false);
       setConnectionIssue('sensor-unreachable');
-      setError('Sensor not responding. Make sure the IoT device is powered on and you are connected to "' + ESP32_SSID + '".');
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setError('Request timed out. Check that the IoT device is powered on and try again.');
+      } else {
+        setError('Sensor not responding. Make sure the IoT device is powered on and you are connected to "' + ESP32_SSID + '".');
+      }
+    } finally {
+      clearTimeout(timeout);
     }
   };
 
