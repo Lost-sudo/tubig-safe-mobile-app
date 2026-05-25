@@ -6,7 +6,7 @@ import { ScrollView, StyleSheet, View, RefreshControl, TouchableOpacity, Alert, 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { WaveBackground } from '@/components/ui/WaveBackground';
-import { Filter, Download, X, Thermometer, Droplets, Activity, Waves } from 'lucide-react-native';
+import { Filter, Download, X, Thermometer, Droplets, Activity } from 'lucide-react-native';
 import { useSensorData } from '@/hooks/useSensorData';
 import { SensorReading } from '@/store/useSensorStore';
 import { calculateWaterQualityPercentage, getQualityLabel } from '@/utils/dataMapper';
@@ -30,11 +30,11 @@ export default function HistoryScreen() {
       return;
     }
 
-    const headers = 'Timestamp,Temperature (°C),pH,TDS (ppm),Turbidity (NTU),Status\n';
+    const headers = 'Timestamp,Temperature (°C),pH,TDS (ppm),Status\n';
     const rows = historicalReadings
       .map(
         (r) =>
-          `${r.timestamp},${r.temperature},${r.ph},${r.tds},${r.turbidity},${r.status}`
+          `${r.timestamp},${r.temperature},${r.ph},${r.tds},${r.status}`
       )
       .join('\n');
     const csv = headers + rows;
@@ -125,8 +125,6 @@ export default function HistoryScreen() {
                     label="pH Level" value={selectedReading.ph.toFixed(1)} />
                   <DetailRow icon={<Activity size={18} color={Colors[colorScheme].warning} />}
                     label="TDS" value={`${selectedReading.tds} ppm`} />
-                  <DetailRow icon={<Waves size={18} color={Colors[colorScheme].danger} />}
-                    label="Turbidity" value={`${selectedReading.turbidity.toFixed(1)} NTU`} />
                 </View>
 
                 <ThemedText style={styles.modalTimestamp}>

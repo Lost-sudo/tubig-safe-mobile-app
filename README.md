@@ -1,6 +1,6 @@
 # Tubig Safe — Mobile Water Quality Monitor
 
-Tubig Safe is a React Native (Expo) mobile application that connects to an ESP32-based IoT sensor device over Wi-Fi to monitor water quality in real time. The app polls sensor data (temperature, pH, TDS, turbidity) from the ESP32's HTTP endpoint, classifies water safety status, and provides a modern dashboard for live readings, historical logs, and system configuration.
+Tubig Safe is a React Native (Expo) mobile application that connects to an ESP32-based IoT sensor device over Wi-Fi to monitor water quality in real time. The app polls sensor data (temperature, pH, TDS) from the ESP32's HTTP endpoint, classifies water safety status, and provides a modern dashboard for live readings, historical logs, and system configuration.
 
 ## Features
 

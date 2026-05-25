@@ -4,7 +4,7 @@ import { ThemedText } from './themed-text';
 import { GlassCard } from './ui/GlassCard';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
-import { Droplets, Thermometer, Activity, Waves, CheckCircle2, ArrowRight, X } from 'lucide-react-native';
+import { Droplets, Thermometer, Activity, CheckCircle2, ArrowRight, X } from 'lucide-react-native';
 import { SensorReading } from '@/store/useSensorStore';
 
 interface Props {
@@ -38,14 +38,6 @@ const STEPS = [
     instruction: 'Place the TDS sensor in the water. This measures dissolved minerals.',
     unit: 'ppm',
     key: 'tds',
-  },
-  {
-    id: 'turbidity',
-    title: 'Turbidity',
-    icon: <Waves size={32} color="#10B981" />,
-    instruction: 'Finally, measure the water clarity with the turbidity sensor.',
-    unit: 'NTU',
-    key: 'turbidity',
   },
 ];
 

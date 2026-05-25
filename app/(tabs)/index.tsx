@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { WaterOrb } from '@/components/ui/WaterOrb';
 import { WaveBackground } from '@/components/ui/WaveBackground';
-import { Droplets, Thermometer, Activity, Waves, Wifi, WifiOff, FlaskConical } from 'lucide-react-native';
+import { Droplets, Thermometer, Activity, Wifi, WifiOff, FlaskConical } from 'lucide-react-native';
 import { useSensorData } from '@/hooks/useSensorData';
 import { useWiFi, ESP32_SSID, ESP32_PASSWORD } from '@/hooks/useWiFi';
 import { GuidedSensingFlow } from '@/components/GuidedSensingFlow';
@@ -30,7 +30,6 @@ export default function DashboardScreen() {
       t: currentReading.temperature,
       p: currentReading.ph,
       d: currentReading.tds,
-      u: currentReading.turbidity,
       s: currentReading.status,
     });
   };
@@ -157,13 +156,6 @@ export default function DashboardScreen() {
                 status="Active" 
                 icon={<Activity size={20} color={Colors[colorScheme].warning} />}
               />
-              <SensorCard 
-                title="Turbidity" 
-                value={currentReading?.turbidity.toFixed(2) || '--.-'} 
-                unit="NTU" 
-                status="Active" 
-                icon={<Waves size={20} color={Colors[colorScheme].success} />}
-              />
             </View>
 
             <GlassCard style={styles.syncCard}>
@@ -185,7 +177,7 @@ export default function DashboardScreen() {
                 Start Guided Analysis Flow
               </ThemedText>
               <View style={styles.badge}>
-                <ThemedText style={styles.badgeText}>PH → TEMP → TDS → TURB</ThemedText>
+                <ThemedText style={styles.badgeText}>PH → TEMP → TDS</ThemedText>
               </View>
             </TouchableOpacity>
 

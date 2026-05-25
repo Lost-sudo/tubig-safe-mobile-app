@@ -1,66 +1,66 @@
-import { SensorReading, WaterStatus } from '@/store/useSensorStore';
+import { SensorReading, WaterStatus } from "@/store/useSensorStore";
 
 export interface SensorDataJSON {
   temperature: number;
   ph: number;
   tds: number;
-  turbidity: number;
 }
 
 export const calculateStatus = (data: SensorDataJSON): WaterStatus => {
-  const isTempSafe = data.temperature >= 20 && data.temperature <= 30;
-  const isPhSafe = data.ph >= 6.5 && data.ph <= 8.5;
-  const isTdsSafe = data.tds < 500;
-  const isTurbiditySafe = data.turbidity < 5;
-
-  if (isTempSafe && isPhSafe && isTdsSafe && isTurbiditySafe) {
-    return 'safe';
-  }
-
-  // Warning if only one parameter is slightly off (example logic)
-  // Danger if pH is extreme or TDS/Turbidity are very high
-  if (data.ph < 5.0 || data.ph > 10.0 || data.tds > 1000 || data.turbidity > 20) {
-    return 'danger';
-  }
-
-  return 'warning';
+  const percentage = calculateWaterQualityPercentage(data);
+  return getQualityLabel(percentage) as WaterStatus;
 };
 
 export const getQualityLabel = (percentage: number): string => {
-  if (percentage >= 80) return 'safe';
-  if (percentage >= 50) return 'warning';
-  return 'danger';
+  if (percentage >= 80) return "safe";
+  if (percentage >= 50) return "warning";
+  return "danger";
 };
 
-export const calculateWaterQualityPercentage = (data: SensorDataJSON): number => {
-  const tempScore = () => {
+export const calculateWaterQualityPercentage = (
+  data: SensorDataJSON,
+): number => {
+  // === HARD DISQUALIFIERS — instant 0 ===
+  // Cement/alkaline water: pH > 9.5 or < 5.5
+  if (data.ph > 9.5 || data.ph < 5.5) return 0;
+  // Extremely high TDS (contaminated/mineral-laden water)
+  if (data.tds > 1200) return 0;
+  // Dangerous temperature
+  if (data.temperature > 45 || data.temperature < 5) return 0;
+
+  // === TEMPERATURE SCORE (weight: 20%) ===
+  const tempScore = (): number => {
     if (data.temperature >= 20 && data.temperature <= 30) return 1;
-    if (data.temperature < 20) return Math.max(0, data.temperature / 20);
-    return Math.max(0, (50 - data.temperature) / 20);
-  };
-
-  const phScore = () => {
-    if (data.ph >= 6.5 && data.ph <= 8.5) return 1;
-    if (data.ph < 6.5) return Math.max(0, data.ph / 6.5);
-    return Math.max(0, (14 - data.ph) / 5.5);
-  };
-
-  const tdsScore = () => {
-    if (data.tds <= 500) return 1;
-    if (data.tds <= 1000) return 1 - ((data.tds - 500) / 500) * 0.5;
-    if (data.tds <= 2000) return 0.5 - ((data.tds - 1000) / 1000) * 0.5;
+    if (data.temperature >= 10 && data.temperature < 20)
+      return 0.5 + ((data.temperature - 10) / 10) * 0.5;
+    if (data.temperature > 30 && data.temperature <= 45)
+      return 0.5 - ((data.temperature - 30) / 15) * 0.5;
     return 0;
   };
 
-  const turbidityScore = () => {
-    if (data.turbidity <= 5) return 1;
-    if (data.turbidity <= 20) return 1 - ((data.turbidity - 5) / 15) * 0.5;
-    if (data.turbidity <= 50) return 0.5 - ((data.turbidity - 20) / 30) * 0.5;
+  // === pH SCORE (weight: 40%) — most critical for cement detection ===
+  const phScore = (): number => {
+    if (data.ph >= 6.5 && data.ph <= 8.5) return 1; // WHO ideal range
+    if (data.ph >= 6.0 && data.ph < 6.5) return 0.7; // slightly acidic
+    if (data.ph > 8.5 && data.ph <= 9.0) return 0.7; // slightly alkaline
+    if (data.ph >= 5.5 && data.ph < 6.0) return 0.3; // concerning
+    if (data.ph > 9.0 && data.ph <= 9.5) return 0.3; // concerning (pre-cement range)
+    return 0; // already caught by disqualifier
+  };
+
+  // === TDS SCORE (weight: 40%) — critical for dissolved contaminants ===
+  const tdsScore = (): number => {
+    if (data.tds <= 300) return 1; // WHO ideal
+    if (data.tds <= 600) return 0.8; // acceptable
+    if (data.tds <= 900) return 0.5; // poor
+    if (data.tds <= 1200) return 0.2; // very poor (caught by disqualifier above 1200)
     return 0;
   };
 
-  const average = (tempScore() + phScore() + tdsScore() + turbidityScore()) / 4;
-  return Math.round(average * 100);
+  // Weighted average: pH and TDS are 2x more important than temperature
+  const weightedScore = tempScore() * 0.2 + phScore() * 0.4 + tdsScore() * 0.4;
+
+  return Math.round(weightedScore * 100);
 };
 
 export const mapWiFiToSensorReading = (data: SensorDataJSON): SensorReading => {
@@ -70,6 +70,3 @@ export const mapWiFiToSensorReading = (data: SensorDataJSON): SensorReading => {
     timestamp: new Date().toISOString(),
   };
 };
-
-
-

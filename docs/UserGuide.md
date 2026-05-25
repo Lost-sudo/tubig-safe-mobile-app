@@ -2,14 +2,14 @@
 
 ## Overview
 
-Tubig Safe is a mobile application that monitors water quality in real time using an ESP32-based sensor device. The app connects to the sensor over Wi-Fi and displays four key water parameters — temperature, pH, Total Dissolved Solids (TDS), and turbidity — with an overall safety assessment.
+Tubig Safe is a mobile application that monitors water quality in real time using an ESP32-based sensor device. The app connects to the sensor over Wi-Fi and displays three key water parameters — temperature, pH, and Total Dissolved Solids (TDS) — with an overall safety assessment.
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
-- A Tubig Safe sensor device (ESP32 with temperature, pH, TDS, and turbidity sensors)
+- A Tubig Safe sensor device (ESP32 with temperature, pH, and TDS sensors)
 - The Tubig Safe mobile app installed on your device
 - Wi-Fi capability on your mobile device
 
@@ -41,18 +41,17 @@ The water level inside the orb rises with higher quality scores. The percentage 
 
 **Status Label** — Shows SAFE, WARNING, or DANGER based on the percentage score.
 
-**Sensor Cards** — A 2x2 grid below the orb displays the individual readings:
+**Sensor Cards** — Cards below the orb display the individual readings:
 
 | Parameter | Ideal Range |
 |-----------|------------|
 | Temperature | 20–30 °C |
 | pH Level | 6.5–8.5 |
 | TDS (Total Dissolved Solids) | < 500 ppm |
-| Turbidity | < 5 NTU |
 
 **Wi-Fi Button** (top-right) — Toggles the connection to the sensor. Tap to connect or disconnect.
 
-**Guided Analysis Flow** — A step-by-step wizard that walks you through each sensor measurement (pH → Temperature → TDS → Turbidity). Tap "Start Guided Analysis Flow" on the dashboard to begin. Each step shows a live reading and instructions. On the final step, the reading is automatically saved.
+**Guided Analysis Flow** — A step-by-step wizard that walks you through each sensor measurement (pH → Temperature → TDS). Tap "Start Guided Analysis Flow" on the dashboard to begin. Each step shows a live reading and instructions. On the final step, the reading is automatically saved.
 
 **Save Button** — Saves the current reading to the local database for later review. Note: the save is handled automatically when completing the Guided Analysis Flow.
 
@@ -93,22 +92,21 @@ The Settings screen contains two sections:
 
 ### How Water Quality Is Calculated
 
-The app evaluates four sensor parameters against defined thresholds:
+The app evaluates three sensor parameters against defined thresholds:
 
 | Parameter | Safe | Warning | Danger |
 |-----------|------|---------|--------|
 | Temperature | 20–30 °C | Slightly outside | — |
 | pH | 6.5–8.5 | Between safe & extreme | < 5.0 or > 10.0 |
 | TDS | < 500 ppm | 500–1000 ppm | > 1000 ppm |
-| Turbidity | < 5 NTU | 5–20 NTU | > 20 NTU |
 
-- **Safe** — All four parameters are within ideal range.
-- **Danger** — Any one parameter reaches an extreme level (pH < 5.0 or > 10.0, TDS > 1000 ppm, or turbidity > 20 NTU).
+- **Safe** — All three parameters are within ideal range.
+- **Danger** — Any one parameter reaches an extreme level (pH < 5.0 or > 10.0, or TDS > 1000 ppm).
 - **Warning** — Everything else (some values off but not extreme).
 
 ### Quality Percentage
 
-Each parameter is scored individually (0–1) based on how far it is from its ideal range. The four scores are averaged and multiplied by 100 to produce a percentage:
+Each parameter is scored individually (0–1) based on how far it is from its ideal range. The three scores are averaged and multiplied by 100 to produce a percentage:
 
 | Score Range | Label | Orb Color |
 |-------------|-------|-----------|
@@ -123,7 +121,7 @@ Each parameter is scored individually (0–1) based on how far it is from its id
 The Guided Analysis Flow is a step-by-step wizard that helps you systematically measure all water quality parameters:
 
 1. Tap **"Start Guided Analysis Flow"** on the Dashboard.
-2. The wizard steps through each parameter: **pH Level** → **Temperature** → **TDS (Solids)** → **Turbidity**.
+2. The wizard steps through each parameter: **pH Level** → **Temperature** → **TDS (Solids)**.
 3. For each step, follow the on-screen instruction (e.g., "Dip the pH sensor into the water sample").
 4. Tap **"Next Step"** to advance. A progress bar shows your current position.
 5. On the final step, tap **"Finish Test"** — the reading is automatically saved and a completion screen is shown.

@@ -3,7 +3,7 @@
 ## Certificate Generation (Download Enhancement)
 The download button on the History screen currently exports sensor readings as a CSV file. In a future version, it should generate a **PDF certificate** that includes:
 - A formal water quality report header with the Tubig Safe branding
-- Tabular summary of all sensor parameters (temperature, pH, TDS, turbidity)
+- Tabular summary of all sensor parameters (temperature, pH, TDS)
 - Overall water quality status and percentage score
 - Date and time of testing
 - A QR code linking to the full dataset or verification page

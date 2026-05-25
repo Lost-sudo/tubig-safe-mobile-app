@@ -4,7 +4,6 @@ export interface SensorData {
   t: number;   // temperature
   p: number;   // ph
   d: number;   // tds
-  u: number;   // turbidity
   s: string;   // status
 }
 
@@ -13,7 +12,6 @@ export interface ReadingRow {
   temperature: number;
   ph: number;
   tds: number;
-  turbidity: number;
   status: string;
   timestamp: string;
 }
@@ -26,7 +24,6 @@ export const initDatabase = async (db: SQLite.SQLiteDatabase) => {
       temperature REAL,
       ph REAL,
       tds INTEGER,
-      turbidity REAL,
       status TEXT,
       timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
     );
@@ -45,8 +42,8 @@ export const initDatabase = async (db: SQLite.SQLiteDatabase) => {
 
 export const saveReading = async (db: SQLite.SQLiteDatabase, data: SensorData) => {
   await db.runAsync(
-    'INSERT INTO readings (temperature, ph, tds, turbidity, status) VALUES (?, ?, ?, ?, ?)',
-    [data.t, data.p, data.d, data.u, data.s]
+    'INSERT INTO readings (temperature, ph, tds, status) VALUES (?, ?, ?, ?)',
+    [data.t, data.p, data.d, data.s]
   );
 };
 
@@ -63,8 +60,7 @@ export const getStatsByDay = async (db: SQLite.SQLiteDatabase) => {
       date(timestamp) as day, 
       avg(temperature) as avg_temp, 
       avg(ph) as avg_ph, 
-      avg(tds) as avg_tds, 
-      avg(turbidity) as avg_turbidity 
+      avg(tds) as avg_tds
     FROM readings 
     GROUP BY day 
     ORDER BY day DESC 

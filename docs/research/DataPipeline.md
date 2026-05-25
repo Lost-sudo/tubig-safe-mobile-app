@@ -38,7 +38,6 @@ interface SensorDataJSON {
   temperature: number;
   ph: number;
   tds: number;
-  turbidity: number;
 }
 ```
 
@@ -59,11 +58,10 @@ Status = WARNING: One or more parameters slightly off
 | Temperature | 20°C – 30°C | — |
 | pH | 6.5 – 8.5 | < 5.0 or > 10.0 |
 | TDS | < 500 ppm | > 1000 ppm |
-| Turbidity | < 5 NTU | > 20 NTU |
 
 **Algorithm logic:**
-1. If temperature is between 20–30°C AND pH is between 6.5–8.5 AND TDS < 500 AND turbidity < 5 → return `"safe"`
-2. If pH < 5.0 OR pH > 10.0 OR TDS > 1000 OR turbidity > 20 → return `"danger"`
+1. If temperature is between 20–30°C AND pH is between 6.5–8.5 AND TDS < 500 → return `"safe"`
+2. If pH < 5.0 OR pH > 10.0 OR TDS > 1000 → return `"danger"`
 3. Otherwise → return `"warning"`
 
 ### Output
@@ -72,7 +70,6 @@ interface SensorReading {
   temperature: number;
   ph: number;
   tds: number;
-  turbidity: number;
   status: WaterStatus;   // "safe" | "warning" | "danger"
   timestamp: string;     // ISO 8601
 }
@@ -100,8 +97,8 @@ This provides instant UI reactivity without waiting for database I/O.
 The reading is also saved to the SQLite database via `databaseService.saveReading()`:
 
 ```sql
-INSERT INTO readings (temperature, ph, tds, turbidity, status)
-VALUES (?, ?, ?, ?, ?)
+INSERT INTO readings (temperature, ph, tds, status)
+VALUES (?, ?, ?, ?)
 ```
 
 The database uses Write-Ahead Logging (WAL) mode for concurrent read/write performance. An index on `timestamp` accelerates historical queries.
@@ -114,7 +111,6 @@ CREATE TABLE readings (
   temperature REAL,
   ph REAL,
   tds INTEGER,
-  turbidity REAL,
   status TEXT,
   timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
 );
@@ -166,8 +162,7 @@ DashboardScreen re-renders   ─── Stage 4: Render
     ├──► WaterOrb (status color + fill)
     ├──► SensorCard (temperature)
     ├──► SensorCard (pH)
-    ├──► SensorCard (TDS)
-    └──► SensorCard (turbidity)
+    └──► SensorCard (TDS)
 ```
 
 ## 7. Offline Behavior

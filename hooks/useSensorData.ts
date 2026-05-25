@@ -18,7 +18,6 @@ export const useSensorData = () => {
         temperature: row.temperature,
         ph: row.ph,
         tds: row.tds,
-        turbidity: row.turbidity,
         status: row.status as any,
         timestamp: row.timestamp,
       }));

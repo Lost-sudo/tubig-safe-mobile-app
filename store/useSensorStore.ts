@@ -6,7 +6,6 @@ export interface SensorReading {
   temperature: number;
   ph: number;
   tds: number;
-  turbidity: number;
   status: WaterStatus;
   timestamp: string;
 }

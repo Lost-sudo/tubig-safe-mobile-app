@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-A modern mobile application for monitoring water quality in real time using ESP32-connected sensors (temperature, pH, TDS, turbidity). The app enables users to view live sensor readings, receive alerts, review historical trends, and assess whether water is safe based on configurable thresholds.
+A modern mobile application for monitoring water quality in real time using ESP32-connected sensors (temperature, pH, TDS). The app enables users to view live sensor readings, receive alerts, review historical trends, and assess whether water is safe based on configurable thresholds.
 
 ## 2. Design Goals
 
@@ -75,12 +75,11 @@ Sections:
 
   * Overall status: Safe / Warning / Unsafe
   * Circular health score indicator
-* Sensor Cards (4-grid)
+* Sensor Cards
 
   * Temperature
   * pH
   * TDS
-  * Turbidity
     Each card includes:
 * Icon
 * Current value
@@ -188,11 +187,6 @@ For React Native:
 
 * Current ppm
 * Quality indicator
-
-### Turbidity Card
-
-* Current NTU
-* Water clarity status
 
 ## 12. UX Recommendations
 

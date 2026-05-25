@@ -24,7 +24,6 @@ This table stores every data packet received from the ESP32.
 | `temperature` | REAL | NOT NULL | Water temperature. |
 | `ph` | REAL | NOT NULL | pH level. |
 | `tds` | INTEGER | NOT NULL | Total Dissolved Solids. |
-| `turbidity` | REAL | NOT NULL | Water clarity. |
 | `status` | TEXT | NOT NULL | "safe", "warning", or "danger". |
 | `timestamp` | DATETIME | DEFAULT CURRENT_TIMESTAMP | When the reading was saved. |
 
@@ -75,7 +74,6 @@ export const initDatabase = async () => {
       temperature REAL,
       ph REAL,
       tds INTEGER,
-      turbidity REAL,
       status TEXT,
       timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
     );
@@ -89,8 +87,8 @@ export const initDatabase = async () => {
 ```typescript
 export const saveReading = async (db, data) => {
   await db.runAsync(
-    'INSERT INTO readings (temperature, ph, tds, turbidity, status) VALUES (?, ?, ?, ?, ?)',
-    [data.t, data.p, data.d, data.u, data.s]
+    'INSERT INTO readings (temperature, ph, tds, status) VALUES (?, ?, ?, ?)',
+    [data.t, data.p, data.d, data.s]
   );
 };
 ```

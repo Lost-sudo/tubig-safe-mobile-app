@@ -67,8 +67,7 @@ Accept: application/json
 {
   "temperature": 27.5,
   "ph": 7.12,
-  "tds": 315,
-  "turbidity": 4.8
+  "tds": 315
 }
 ```
 
@@ -77,7 +76,6 @@ Accept: application/json
 | `temperature` | number | -10 – 100 | Water temperature in Celsius |
 | `ph` | number | 0 – 14 | pH level |
 | `tds` | number | 0 – 2000 | Total Dissolved Solids in ppm |
-| `turbidity` | number | 0 – 100 | Turbidity in NTU |
 
 ### Polling Interval
 

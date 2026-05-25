@@ -56,8 +56,7 @@ export default function SettingsScreen() {
                 The dashboard displays four key parameters:{'\n'}
                 • <ThemedText type="defaultSemiBold">Temperature</ThemedText> — optimal range is 20–30 °C{'\n'}
                 • <ThemedText type="defaultSemiBold">pH Level</ThemedText> — safe range is 6.5–8.5{'\n'}
-                • <ThemedText type="defaultSemiBold">TDS</ThemedText> — should be below 500 ppm{'\n'}
-                • <ThemedText type="defaultSemiBold">Turbidity</ThemedText> — should be below 5 NTU
+                • <ThemedText type="defaultSemiBold">TDS</ThemedText> — should be below 500 ppm
               </ThemedText>
 
               <ThemedText style={styles.helpHeading}>Understanding the Results</ThemedText>
